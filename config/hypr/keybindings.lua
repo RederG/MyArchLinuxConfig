@@ -3,7 +3,6 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + RETURN", 			hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C", 					hl.dsp.window.close())
-hl.bind("ALT + F4", 						hl.dsp.exec_cmd(system_state_changer))
 hl.bind(mainMod .. " + M", 					hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", 					hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", 					hl.dsp.window.float({ action = "toggle" }))
@@ -17,6 +16,8 @@ hl.bind(mainMod .. " + SPACE + U", 			hl.dsp.exec_cmd(arch_yay_system_updater))
 hl.bind(mainMod .. " + SPACE + P", 			hl.dsp.exec_cmd(color_picker))
 hl.bind(mainMod .. " + P", 					hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", 					hl.dsp.layout("togglesplit"))    -- dwindle only
+hl.bind("ALT + F4", 						hl.dsp.exec_cmd(system_state_changer))
+hl.bind("CTRL + SHIFT + ESCAPE", 			hl.dsp.exec_cmd(system_viewer))
 
 -- For swicthing between workspaces
 

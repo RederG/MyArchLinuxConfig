@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell.Hyprland
 
 Rectangle {
     id: workspace_viewer
