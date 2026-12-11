@@ -25,7 +25,7 @@ Item {
         font.pixelSize: 16
 
         property string background_color: parent.not_active_workspace_color
-        property string text_color: "transparent"
+        property string text_color: "black"
 
         palette.buttonText: text_color
 
@@ -86,19 +86,23 @@ Item {
                 if(workspace.id == (parent.workspace_id + 1)) {
                     index = i
                     found = true
+
+                    if(workspace.toplevels.values.length == 0) {
+                        button.text_color = "black"
+                    } else {
+                        button.text_color = "white"
+                    }
                 }
             }
             if(found) {
                 if(Hyprland.workspaces.values[index].active) {
                     button.background_color = parent.active_workspace_color
-                    button.text_color = "white"
                     button.implicitHeight = parent.workspace_button_height
                     button.implicitWidth = parent.workspace_button_width
                     parent.implicitHeight = parent.workspace_button_height
                     parent.implicitWidth = parent.workspace_button_width
                 } else {
                     button.background_color = parent.not_active_workspace_color
-                    button.text_color = "white"
                     button.implicitHeight = parent.workspace_button_height
                     button.implicitWidth = parent.workspace_button_width_no_active
                     parent.implicitHeight = parent.workspace_button_height
@@ -106,7 +110,6 @@ Item {
                 }
             } else if((parent.workspace_id + 1) <= workspace_max_id) {
                 button.background_color = parent.not_active_workspace_color
-                button.text_color = "white"
                 button.implicitHeight = parent.workspace_button_height
                 button.implicitWidth = parent.workspace_button_width_no_active
                 parent.implicitHeight = parent.workspace_button_height
